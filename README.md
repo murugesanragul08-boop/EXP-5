@@ -1,141 +1,138 @@
-# EXPERIMENT NO. 4 – HALF WAVE AND FULL WAVE BRIDGE RECTIFIERS
+# EXPERIMENT NO. 5 – ZENER DIODE AS VOLTAGE REGULATOR
 
 ---
 
 ## AIM
 
-To study the half wave and full wave bridge rectifiers with and without filter and to observe their input and output waveforms using Proteus.
+To study the Zener diode as a voltage regulator and to obtain its line regulation and load regulation characteristics.
 
-## COMPONENTS AND EQUIPMENT REQUIRED
+## APPARATUS REQUIRED
 
-| S. No. | Components / Equipment |
-|:---:|:---|
-| 1 | Diodes |
-| 2 | Resistor (load) |
-| 3 | Capacitors (filter) |
-| 4 | Step-down transformer |
-| 5 | Voltmeter |
-| 6 | Ammeter |
-| 7 | Breadboard |
-| 8 | CRO |
-| 9 | Connecting wires |
-| 10 | Simulation software – Proteus Design Suite |
+| S. No. | Name of the apparatus | Range | Quantity |
+|:---:|:---:|:---:|:---:|
+| 1 | Zener diode | 1N4735A | 1 |
+| 2 | Resistors | 1 kΩ, 10 kΩ | 1 each |
+| 3 | Regulated power supply | (0–30) V DC | 1 |
+| 4 | Breadboard | — | 1 |
+| 5 | Digital ammeter | (0–200) mA | 1 |
+| 6 | Digital voltmeter | (0–20) V DC | 1 |
+| 7 | Decade resistance box (load RL) | — | 1 |
+| 8 | Connecting wires | — | As required |
+| 9 | Simulation software | Proteus Design Suite | 1 |
 
 ## THEORY
 
-A rectifier changes AC to DC and is an essential part of a power supply. The unique property of a diode, permitting current to flow in only one direction, is utilised in rectifiers.
+A Zener diode is a heavily doped p-n junction diode, specially made to operate in the breakdown region. When reverse biased beyond a particular voltage, called the Zener breakdown voltage (Vz), it starts conducting heavily. Once it conducts, it maintains an almost constant voltage across its terminals whatever the current through it, i.e. it has a very low dynamic resistance. A series resistor Rs is connected to limit the current, since a high current can permanently damage the device.
 
-### Half wave rectifier
+In a Zener voltage regulator, the Zener diode is connected in reverse bias in parallel with the load, and the series resistor Rs is connected between the supply and the load. Any change in input voltage or load current changes the Zener current, while the output voltage across the load stays nearly constant at Vz.
 
-Mains supply is applied to the primary of the step-down transformer. All the positive half cycles of the stepped-down AC supply pass through the diode and all the negative half cycles are eliminated. The peak value of the output voltage is less than the peak value of the input voltage by about 0.6 V because of the voltage drop across the diode. For a half wave rectifier, **Vrms = Vm/2** and **Vdc = Vm/π**, where Vrms is the RMS value of the output, Vdc is the average value of the output and Vm is the peak value of the output.
+**Line regulation:** the ability of the regulator to keep the output voltage constant when the input voltage varies, with the load kept constant.
 
-### Full wave bridge rectifier
+**Load regulation:** the ability of the regulator to keep the output voltage constant when the load resistance (load current) varies, with the input voltage kept constant.
 
-During the positive half cycle of the secondary voltage, diodes D1 and D3 are forward biased and D2 and D4 are reverse biased, so current flows through the secondary winding, D1, the load resistor and D3. During the negative half cycle, D2 and D4 are forward biased and D1 and D3 are reverse biased, so current flows through the secondary winding, D2, the load resistor and D4. In both half cycles the current through the load resistor is in the same direction. The peak output voltage is less than the peak input voltage by about 1.2 V due to the drop across two diodes. For a full wave bridge rectifier, **Vrms = Vm/√2** and **Vdc = 2Vm/π**.
+## PRECAUTIONS
 
-### Filters
-
-All rectifier outputs contain a considerable amount of ripple in addition to the DC component. To remove the AC components, a filter is connected at the output of the rectifier. Capacitor input, choke input, RC, CRC, LC and CLC filters are commonly used; the capacitor input filter is the simplest and cheapest. A high-value capacitor C is connected in shunt with the load resistor RL. The capacitor charges to the peak voltage when a half cycle appears at the output. After the peak, the capacitor discharges slowly through RL, since the diode is reverse biased by the capacitor voltage. Before the capacitor voltage drops substantially, the next output cycle arrives and the capacitor recharges to the peak.
+1. While doing the experiment, do not exceed the ratings of the Zener diode; this may damage the diode.
+2. Connect the voltmeter and ammeter in correct polarities as shown in the circuit diagram.
+3. Do not switch ON the power supply unless the circuit connections have been checked as per the circuit diagram.
 
 ## PROCEDURE
 
-1. Wire up the half wave rectifier circuit without capacitor after testing all the components.
-2. Switch on the mains supply. Observe the transformer secondary voltage waveform and the output voltage waveform across the load resistor simultaneously on the CRO.
-3. Connect the capacitor filter across the load and observe the waveforms. Repeat for different capacitor values.
-4. Repeat the above steps for the full wave bridge rectifier.
-5. Simulate both rectifiers, with and without filter, in Proteus and capture the input and output waveforms on the virtual oscilloscope.
+### A. Line regulation
 
-## CIRCUIT DIAGRAMS
+1. Connections are made as per the line regulation circuit diagram, with a fixed load resistance RL.
+2. Vary the regulated power supply (input) voltage Vin in steps.
+3. For each input voltage, note the output voltage Vo across the load and tabulate the readings.
+4. Plot a graph of input voltage Vin (x-axis) versus output voltage Vo (y-axis).
 
-### Half wave rectifier without filter
+### B. Load regulation
 
-<img width="931" height="685" alt="Screenshot 2026-11-29 215658" src="https://github.com/user-attachments/assets/36fe5dc6-eff1-4265-9549-2bcd2b6854a4" />
+1. Connections are made as per the load regulation circuit diagram.
+2. Set the input voltage Vin to a constant value above the Zener voltage.
+3. Note the no-load output voltage VNL with the load disconnected.
+4. Connect the load and vary the load resistance RL in steps; note the output voltage Vo for each value and tabulate the readings.
+5. Plot a graph of load resistance RL (x-axis) versus output voltage Vo (y-axis).
 
-**Figure 1:** Half wave rectifier without filter
+## CIRCUIT DIAGRAM
 
-### Half wave rectifier with filter
+### A. Line regulation
 
-<img width="951" height="692" alt="Screenshot 2026-11-29 220804" src="https://github.com/user-attachments/assets/73fd6b67-4ac5-4c50-a92f-02b760e0273f" />
+<img width="1360" height="640" alt="line_regulation_circuit" src="https://github.com/user-attachments/assets/6b2f5988-8632-41a4-aafb-36e3e3fe6f80" />
 
-**Figure 2:** Half wave rectifier with filter
+**Figure 1:** Zener voltage regulator – line regulation
 
-### Full wave bridge rectifier without filter
+### B. Load regulation
 
-<img width="947" height="701" alt="Screenshot 2026-11-29 222520" src="https://github.com/user-attachments/assets/3651f6da-1b36-471c-8700-4c44e2058da6" />
+<img width="1360" height="640" alt="load_regulation_circuit" src="https://github.com/user-attachments/assets/97efc501-0578-4475-acfd-8254ee5abc9f" />
 
-**Figure 3:** Full wave bridge rectifier without filter
+**Figure 2:** Zener voltage regulator – load regulation
 
-### Full wave bridge rectifier with filter
+## SIMULATION USING PROTEUS
 
-<img width="925" height="676" alt="Screenshot 2026-11-29 223026" src="https://github.com/user-attachments/assets/ef09acd3-5e19-4c64-bde7-07fc98d2aee1" />
+Build the Zener regulator circuit in Proteus using the 1N4735A, the series resistor and the load. Vary the input voltage (line regulation) and the load resistance (load regulation), and paste screenshots showing the meter readings.
 
-**Figure 4:** Full wave bridge rectifier with filter
+### A. Line regulation – simulation
 
-## SIMULATION AND WAVEFORMS USING PROTEUS
+<img width="1182" height="652" alt="Screenshot 2026-11-30 192231" src="https://github.com/user-attachments/assets/6ae5b2de-ad50-4926-9b7f-f1b303f7bb70" />
 
-Build each rectifier in Proteus, with and without the capacitor filter. Use the virtual oscilloscope to display the input (secondary) and output waveforms together, and paste the screenshots below.
+**Figure 3:** Proteus simulation – line regulation
 
-### Half wave rectifier without filter – waveform
+### B. Load regulation – simulation
 
-<img width="1376" height="875" alt="Screenshot 2026-11-29 215018" src="https://github.com/user-attachments/assets/295b99b0-efbe-4f0b-bbdd-89277ea71d99" />
+<img width="1225" height="727" alt="Screenshot 2026-11-30 192322" src="https://github.com/user-attachments/assets/17c9a3e0-7ebf-4050-85c5-4eedb7a042b5" />
 
-**Figure 5:** Proteus waveform – half wave rectifier without filter
+**Figure 4:** Proteus simulation – load regulation
 
-### Half wave rectifier with filter – waveform
+## TABULATION
 
-<img width="1372" height="872" alt="Screenshot 2026-11-29 220509" src="https://github.com/user-attachments/assets/9174c941-8981-4a55-ae84-d9483a4b1bca" />
+### A. Line regulation (RL = 50 Ω, constant)
 
-**Figure 6:** Proteus waveform – half wave rectifier with filter
+| S. No. | Input voltage Vin (V) | Output voltage Vo (V) |
+|:---:|:---:|:---:|
+| 1 |6 |1.20 |
+| 2 |8 |1.60 |
+| 3 |10 |2.00 |
+| 4 |12 |2.40 |
+| 5 |14 |2.80 |
+| 6 |16 |3.20 |
+| 7 |18 |3.60 |
+| 8 |20 |4.00 |
 
-### Full wave bridge rectifier without filter – waveform
+### B. Load regulation (Vin = 20 V, constant)
 
-<img width="1371" height="870" alt="Screenshot 2026-11-29 222438" src="https://github.com/user-attachments/assets/b80d2c86-cd97-4465-adfe-35bf8c157ea2" />
-
-**Figure 7:** Proteus waveform – full wave bridge rectifier without filter
-
-### Full wave bridge rectifier with filter – waveform
-
-<img width="1367" height="875" alt="Screenshot 2026-11-29 223011" src="https://github.com/user-attachments/assets/c3dab07c-ec12-463f-95a5-28f1b77349c6" />
-
-**Figure 8:** Proteus waveform – full wave bridge rectifier with filter
+| S. No. | Load resistance RL (Ω) | Output voltage Vo (V) |
+|:---:|:---:|:---:|
+| 1 |1000 |6.29 |
+| 2 |800 |6.29 |
+| 3 |600 |6.29 |
+| 4 |400 |6.28 |
+| 5 |300 |6.28 |
+| 6 |200 |6.27 |
+| 7 |150 |6.26 |
+| 8 |100 |6.22 |
 
 ## FORMULAE
 
-### A. Half wave rectifier
+- **% Line regulation = (ΔVo / ΔVin) × 100**
+- **% Load regulation = (VNL − VFL) / VFL × 100**
+- **Series resistance Rs = (Vin − Vz) / (Iz + IL)**
 
-- Average (DC) voltage: **Vdc = Vm / π**
-- Average (DC) current: **Idc = Im / π**
-- RMS voltage: **Vrms = Vm / 2**
-- RMS current: **Irms = Im / 2**
-- Ripple factor: **γ = √[(Vrms / Vdc)² − 1] = 1.21**
-- Rectification efficiency: **η = Pdc / Pac × 100 = (Idc² RL) / (Irms² RL) × 100 = 40.6 %**
-- Form factor: **FF = Vrms / Vdc = 1.57**
-- Peak factor: **PF = Vm / Vrms = 2**
-- Peak inverse voltage: **PIV = Vm**
+ΔVo – change in output voltage; ΔVin – change in input voltage; VNL – no-load output voltage; VFL – full-load output voltage; Vz – Zener voltage; Iz – Zener current; IL – load current.
 
-### B. Full wave bridge rectifier
+## MODEL GRAPH
 
-- Average (DC) voltage: **Vdc = 2Vm / π**
-- Average (DC) current: **Idc = 2Im / π**
-- RMS voltage: **Vrms = Vm / √2**
-- RMS current: **Irms = Im / √2**
-- Ripple factor: **γ = √[(Vrms / Vdc)² − 1] = 0.482**
-- Rectification efficiency: **η = Pdc / Pac × 100 = (Idc² RL) / (Irms² RL) × 100 = 81.2 %**
-- Form factor: **FF = Vrms / Vdc = 1.11**
-- Peak factor: **PF = Vm / Vrms = √2 = 1.414**
-- Peak inverse voltage: **PIV = Vm**
+### A. Line regulation (Vin vs Vo)
 
-### C. With capacitor filter
+<img width="1360" height="880" alt="model_graph" src="https://github.com/user-attachments/assets/b58080e1-495a-49a2-acca-9f7dcab143e2" />
 
-- Half wave: **γ = 1 / (2√3 f C RL)**
-- Full wave bridge: **γ = 1 / (4√3 f C RL)**
+**Figure 5:** Line regulation characteristics
 
-### D. Regulation
+### B. Load regulation (RL vs Vo)
 
-- **% Regulation = (VNL − VFL) / VFL × 100**
+<img width="1360" height="880" alt="model_graph_load" src="https://github.com/user-attachments/assets/f898dd50-154f-43b5-85c6-1106df4a1bf4" />
 
-Vm – peak output voltage; Im – peak load current (Im = Vm / RL); RL – load resistance; f – supply frequency (50 Hz); C – filter capacitance; VNL – no-load voltage; VFL – full-load voltage.
+**Figure 6:** Load regulation characteristics
 
 ## RESULT
 
-Thus, the input and output waveforms of the half wave and full wave bridge rectifiers with and without filter were observed using Proteus.
+Thus, the Zener diode was used as a voltage regulator, and its line regulation and load regulation characteristics were obtained.
